@@ -119,7 +119,26 @@ describe('OAuth routes with CIMD', () => {
       body: JSON.stringify({ redirect_uris: ['http://localhost/callback'] }),
     });
     expect(res.status).toBe(201);
-    expect((await res.json()).client_id).toMatch(/^mcp-client-/);
+    const body = await res.json();
+    // Stable per host, so a client that re-registers keeps the same id
+    expect(body.client_id).toBe(new URL(base).host.replace(/[^a-zA-Z0-9._~-]/g, '-'));
+    expect(body.client_id_issued_at).toBeUndefined();
+  });
+
+  it('registers clients with MS365_MCP_DCR_CLIENT_ID when it is set', async () => {
+    process.env.MS365_MCP_DCR_CLIENT_ID = 'ms365-static-client';
+    try {
+      await start({ enableDynamicRegistration: true });
+      const res = await fetch(`${base}/register`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ redirect_uris: ['http://localhost/callback'] }),
+      });
+      expect(res.status).toBe(201);
+      expect((await res.json()).client_id).toBe('ms365-static-client');
+    } finally {
+      delete process.env.MS365_MCP_DCR_CLIENT_ID;
+    }
   });
 
   it('redirects a CIMD client to Microsoft with our own client_id', async () => {
