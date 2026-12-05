@@ -744,6 +744,62 @@
     "appScopes": ["Calendars.ReadWrite"]
   },
   {
+    "pathPattern": "/users/{user-id}/contacts",
+    "method": "get",
+    "toolName": "list-shared-mailbox-contacts",
+    "descriptionOverride": "List contacts in the default Contacts folder of another user's mailbox or a shared mailbox. The user-id is the mailbox owner's ID or email address.",
+    "presets": ["work"],
+    "workScopes": ["Contacts.Read.Shared"],
+    "appScopes": ["Contacts.Read"],
+    "llmTip": "To match an exact email address, use $filter=emailAddresses/any(a:a/address eq 'name@example.com'). Only the default folder is listed; use list-shared-mailbox-contact-folders to find other folders."
+  },
+  {
+    "pathPattern": "/users/{user-id}/contacts/{contact-id}",
+    "method": "get",
+    "toolName": "get-shared-mailbox-contact",
+    "descriptionOverride": "Get one contact from another user's mailbox or a shared mailbox, by contact ID. The user-id is the mailbox owner's ID or email address.",
+    "presets": ["work"],
+    "workScopes": ["Contacts.Read.Shared"],
+    "appScopes": ["Contacts.Read"]
+  },
+  {
+    "pathPattern": "/users/{user-id}/contacts",
+    "method": "post",
+    "toolName": "create-shared-mailbox-contact",
+    "descriptionOverride": "Create a contact in the default Contacts folder of another user's mailbox or a shared mailbox. The user-id is the mailbox owner's ID or email address.",
+    "presets": ["work"],
+    "workScopes": ["Contacts.ReadWrite.Shared"],
+    "appScopes": ["Contacts.ReadWrite"]
+  },
+  {
+    "pathPattern": "/users/{user-id}/contacts/{contact-id}",
+    "method": "patch",
+    "toolName": "update-shared-mailbox-contact",
+    "descriptionOverride": "Update a contact in another user's mailbox or a shared mailbox. The user-id is the mailbox owner's ID or email address.",
+    "presets": ["work"],
+    "workScopes": ["Contacts.ReadWrite.Shared"],
+    "appScopes": ["Contacts.ReadWrite"],
+    "llmTip": "emailAddresses array is replaced entirely, so include all addresses, not just new ones."
+  },
+  {
+    "pathPattern": "/users/{user-id}/contactFolders",
+    "method": "get",
+    "toolName": "list-shared-mailbox-contact-folders",
+    "descriptionOverride": "List the contact folders of another user's mailbox or a shared mailbox. The user-id is the mailbox owner's ID or email address.",
+    "presets": ["work"],
+    "workScopes": ["Contacts.Read.Shared"],
+    "appScopes": ["Contacts.Read"]
+  },
+  {
+    "pathPattern": "/users/{user-id}/mailboxSettings",
+    "method": "get",
+    "toolName": "get-shared-mailbox-settings",
+    "descriptionOverride": "Get mailbox settings (time zone, automatic replies, language, working hours) of a user's mailbox. The user-id is the mailbox owner's ID or email address. In delegated mode this works only for the signed-in user's own mailbox.",
+    "presets": ["work"],
+    "scopes": ["MailboxSettings.Read"],
+    "appScopes": ["MailboxSettings.Read"]
+  },
+  {
     "pathPattern": "/me/calendars/{calendar-id}/events/{event-id}/instances",
     "method": "get",
     "toolName": "list-calendar-event-instances",
