@@ -10,7 +10,7 @@ Every preset also includes the account tools (`login`, `logout`, `verify-login`,
 
 | Preset        | Mode                                                             |      Tools |   Scopes | Org mode             | Description                                                                                                                            |
 | ------------- | ---------------------------------------------------------------- | ---------: | -------: | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `all`         | [full](#all-full)<br>[read only](#all-read-only)                 | 383<br>192 | 67<br>39 | -<br>-               | All available tools                                                                                                                    |
+| `all`         | [full](#all-full)<br>[read only](#all-read-only)                 | 387<br>195 | 67<br>39 | -<br>-               | All available tools                                                                                                                    |
 | `calendar`    | [full](#calendar-full)<br>[read only](#calendar-read-only)       |   48<br>23 |   7<br>5 | -<br>-               | Calendar and event management                                                                                                          |
 | `contacts`    | [full](#contacts-full)<br>[read only](#contacts-read-only)       |    15<br>7 |   1<br>1 | -<br>-               | Outlook contacts management                                                                                                            |
 | `excel`       | [full](#excel-full)<br>[read only](#excel-read-only)             |    25<br>9 |   1<br>1 | -<br>-               | Excel spreadsheet operations                                                                                                           |
@@ -25,13 +25,13 @@ Every preset also includes the account tools (`login`, `logout`, `verify-login`,
 | `teams`       | [full](#teams-full)<br>[read only](#teams-read-only)             |   71<br>42 | 31<br>18 | required<br>required | Teams app only: chats, channels, meetings and presence                                                                                 |
 | `teams-write` | [full](#teams-write-full)<br>[read only](#teams-write-read-only) |    11<br>7 |   6<br>3 | required<br>required | Teams send-only: send in chats, send/reply in channels, list chats/teams/channels by name, activity notifications - no message reading |
 | `users`       | [full](#users-full)<br>[read only](#users-read-only)             |   11<br>11 |   4<br>4 | required<br>required | User directory access                                                                                                                  |
-| `work`        | [full](#work-full)<br>[read only](#work-read-only)               | 203<br>122 | 58<br>35 | required<br>required | Organization/work tools (Teams, SharePoint, shared mailboxes, search)                                                                  |
+| `work`        | [full](#work-full)<br>[read only](#work-read-only)               | 207<br>125 | 58<br>35 | required<br>required | Organization/work tools (Teams, SharePoint, shared mailboxes, search)                                                                  |
 
 ## `all` full
 
 All available tools
 
-Tools (383):
+Tools (387):
 
 - `accept-calendar-event`
 - `add-calendar-event-attachment`
@@ -42,6 +42,7 @@ Tools (383):
 - `add-shared-mailbox-attachment`
 - `add-team-member`
 - `cancel-calendar-event`
+- `cancel-shared-calendar-event`
 - `clear-excel-range`
 - `clear-my-presence`
 - `clear-my-user-preferred-presence`
@@ -335,6 +336,9 @@ Tools (383):
 - `list-todo-tasks`
 - `list-trending-insights`
 - `list-user-direct-reports`
+- `list-user-drives`
+- `list-user-todo-lists`
+- `list-user-todo-tasks`
 - `list-users`
 - `list-webinar-sessions`
 - `merge-excel-range`
@@ -491,7 +495,7 @@ Scopes (67):
 
 All available tools
 
-Tools (192):
+Tools (195):
 
 - `copilot-retrieve`
 - `download-bytes`
@@ -677,6 +681,9 @@ Tools (192):
 - `list-todo-tasks`
 - `list-trending-insights`
 - `list-user-direct-reports`
+- `list-user-drives`
+- `list-user-todo-lists`
+- `list-user-todo-tasks`
 - `list-users`
 - `list-webinar-sessions`
 - `parse-teams-url`
@@ -2122,12 +2129,13 @@ Organization/work tools (Teams, SharePoint, shared mailboxes, search)
 
 Requires `--org-mode`.
 
-Tools (203):
+Tools (207):
 
 - `add-group-member`
 - `add-group-owner`
 - `add-shared-mailbox-attachment`
 - `add-team-member`
+- `cancel-shared-calendar-event`
 - `clear-my-presence`
 - `clear-my-user-preferred-presence`
 - `copilot-retrieve`
@@ -2280,6 +2288,9 @@ Tools (203):
 - `list-team-channels`
 - `list-team-members`
 - `list-user-direct-reports`
+- `list-user-drives`
+- `list-user-todo-lists`
+- `list-user-todo-tasks`
 - `list-users`
 - `list-webinar-sessions`
 - `move-shared-mailbox-message`
@@ -2395,7 +2406,7 @@ Organization/work tools (Teams, SharePoint, shared mailboxes, search)
 
 Requires `--org-mode`.
 
-Tools (122):
+Tools (125):
 
 - `copilot-retrieve`
 - `download-bytes`
@@ -2512,6 +2523,9 @@ Tools (122):
 - `list-team-channels`
 - `list-team-members`
 - `list-user-direct-reports`
+- `list-user-drives`
+- `list-user-todo-lists`
+- `list-user-todo-tasks`
 - `list-users`
 - `list-webinar-sessions`
 - `parse-teams-url`

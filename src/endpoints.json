@@ -800,6 +800,45 @@
     "appScopes": ["MailboxSettings.Read"]
   },
   {
+    "pathPattern": "/users/{user-id}/events/{event-id}/cancel",
+    "method": "post",
+    "toolName": "cancel-shared-calendar-event",
+    "descriptionOverride": "Cancel a meeting in another user's calendar and send the attendees a cancellation message. The user-id is the calendar owner's ID or email address. The owner must be the meeting's organizer.",
+    "llmTip": "Body: { Comment (optional string, sent to the attendees) }. Canceling a seriesMaster cancels ALL occurrences. Use delete-shared-calendar-event for an event with no attendees.",
+    "presets": ["work"],
+    "workScopes": ["Calendars.ReadWrite.Shared"],
+    "appScopes": ["Calendars.ReadWrite"]
+  },
+  {
+    "pathPattern": "/users/{user-id}/drives",
+    "method": "get",
+    "toolName": "list-user-drives",
+    "descriptionOverride": "List the OneDrive drives of a named user. The user-id is the drive owner's ID or email address. The returned id is the drive-id the OneDrive file tools take.",
+    "presets": ["work"],
+    "workScopes": ["Files.Read.All"],
+    "appScopes": [["Files.Read.All"], ["Sites.Read.All"], ["Sites.Selected"]]
+  },
+  {
+    "pathPattern": "/users/{user-id}/todo/lists",
+    "method": "get",
+    "toolName": "list-user-todo-lists",
+    "descriptionOverride": "List a named user's Microsoft To Do task lists. The user-id is the list owner's ID or email address. App mode only: Microsoft Graph gives a signed-in user no access to another user's To Do lists.",
+    "presets": ["work"],
+    "workScopes": ["Tasks.Read"],
+    "appScopes": ["Tasks.Read.All"]
+  },
+  {
+    "pathPattern": "/users/{user-id}/todo/lists/{todoTaskList-id}/tasks",
+    "method": "get",
+    "toolName": "list-user-todo-tasks",
+    "descriptionOverride": "List the tasks in one of a named user's Microsoft To Do lists. The user-id is the list owner's ID or email address. Requires todoTaskList-id from list-user-todo-lists.",
+    "presets": ["work"],
+    "workScopes": ["Tasks.Read"],
+    "appScopes": ["Tasks.Read.All"],
+    "queryParams": ["top", "skip", "filter", "orderby", "expand", "skiptoken"],
+    "llmTip": "Filter by status with $filter=status eq 'notStarted'. Status values: 'notStarted', 'inProgress', 'completed', 'waitingOnOthers', 'deferred'. App permissions are read only, so tasks cannot be created or changed this way."
+  },
+  {
     "pathPattern": "/me/calendars/{calendar-id}/events/{event-id}/instances",
     "method": "get",
     "toolName": "list-calendar-event-instances",

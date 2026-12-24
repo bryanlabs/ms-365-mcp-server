@@ -32,6 +32,10 @@ const APP_MODE_MAILBOX_TOOLS = [
   'update-shared-mailbox-contact',
   'list-shared-mailbox-contact-folders',
   'get-shared-mailbox-settings',
+  'cancel-shared-calendar-event',
+  'list-user-drives',
+  'list-user-todo-lists',
+  'list-user-todo-tasks',
 ];
 
 describe('app mode mailbox tools', () => {
