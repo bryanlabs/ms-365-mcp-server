@@ -7,6 +7,7 @@ import logger, { enableConsoleLogging } from './logger.js';
 import { registerAuthTools } from './auth-tools.js';
 import { registerGraphTools, registerDiscoveryTools } from './graph-tools.js';
 import { buildMcpServerInstructions } from './mcp-instructions.js';
+import { serveZod3ToolSchemas } from './lib/tool-json-schema.js';
 import GraphClient from './graph-client.js';
 import AuthManager, { buildScopesFromEndpoints } from './auth.js';
 import { MicrosoftOAuthProvider } from './oauth-provider.js';
@@ -121,6 +122,8 @@ class MicrosoftGraphServer {
         this.accountNames
       );
     }
+
+    serveZod3ToolSchemas(server);
 
     return server;
   }

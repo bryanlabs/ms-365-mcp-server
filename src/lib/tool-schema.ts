@@ -1,14 +1,16 @@
 import { z } from 'zod';
-import { zodToJsonSchema } from 'zod-to-json-schema';
+import { inlineJsonSchema } from './tool-json-schema.js';
 import type { api } from '../generated/client.js';
 
 type ToolEndpoint = (typeof api.endpoints)[number];
 
 function unwrapOptional(schema: z.ZodTypeAny): { inner: z.ZodTypeAny; optional: boolean } {
-  const def = (schema as { _def?: { typeName?: string; innerType?: z.ZodTypeAny } })._def;
-  const typeName = def?.typeName;
-  if (typeName === 'ZodOptional' || typeName === 'ZodDefault' || typeName === 'ZodNullable') {
-    return { inner: def!.innerType!, optional: true };
+  if (
+    schema instanceof z.ZodOptional ||
+    schema instanceof z.ZodDefault ||
+    schema instanceof z.ZodNullable
+  ) {
+    return { inner: schema.unwrap() as z.ZodTypeAny, optional: true };
   }
   return { inner: schema, optional: false };
 }
@@ -37,7 +39,7 @@ export function describeToolSchema(
   const params = (tool.parameters ?? []).map((p) => {
     const { inner, optional } = unwrapOptional(p.schema as z.ZodTypeAny);
     const isPath = p.type === 'Path';
-    const jsonSchema = zodToJsonSchema(inner, { target: 'jsonSchema7', $refStrategy: 'none' });
+    const jsonSchema = inlineJsonSchema(inner);
     const { $schema: _s, ...schema } = jsonSchema as Record<string, unknown>;
     return {
       name: p.name,
