@@ -42,7 +42,18 @@ describe('toolInputJsonSchema', () => {
       z.object({ at: z.string().regex(/^\d+$/).datetime().describe('When').nullable() })
     ) as { properties: { at: Record<string, unknown> } };
     expect(schema.properties.at.description).toBe('When');
-    expect(schema.properties.at.allOf).toBeUndefined();
+    const [value] = schema.properties.at.anyOf as Record<string, unknown>[];
+    expect(value.pattern).toBe('^\\d+$');
+    expect(value.allOf).toBeUndefined();
+  });
+
+  it('keeps the branch of a nullable value that another field points at', () => {
+    const shared = z.string();
+    const schema = toolInputJsonSchema(z.object({ first: shared.nullable(), second: shared })) as {
+      properties: Record<string, Record<string, unknown>>;
+    };
+    expect(schema.properties.second).toEqual({ $ref: '#/properties/first/anyOf/0' });
+    expect(schema.properties.first.anyOf).toEqual([{ type: 'string' }, { type: 'null' }]);
   });
 });
 

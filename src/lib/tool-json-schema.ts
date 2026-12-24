@@ -63,13 +63,16 @@ function dropZodOnlyChecks(node: unknown): void {
 // - a nullable primitive is `anyOf: [{type}, {type: 'null'}]`, not `type: [type, 'null']`
 // - an open object is `additionalProperties: {}`, a record also gets
 //   `propertyNames: {type: 'string'}`, which every JSON key passes anyway
-function tidy(node: unknown): void {
+// A spot that a $ref points into keeps its zod 4 form, or the pointer would lead nowhere.
+function tidy(node: unknown, pointers: string[], path = '#'): void {
   if (Array.isArray(node)) {
-    for (const item of node) tidy(item);
+    node.forEach((item, index) => tidy(item, pointers, `${path}/${index}`));
     return;
   }
   if (!isPlainObject(node)) return;
-  for (const value of Object.values(node)) tidy(value);
+  for (const [key, value] of Object.entries(node)) tidy(value, pointers, `${path}/${key}`);
+  const pointedInto = (key: string) =>
+    pointers.some((pointer) => pointer.startsWith(`${path}/${key}/`));
 
   const allOf = node.allOf;
   if (Array.isArray(allOf) && allOf.length === 1 && isPlainObject(allOf[0])) {
@@ -77,7 +80,7 @@ function tidy(node: unknown): void {
     const clashes = Object.keys(only).filter((key) => key !== 'description' && key in node);
     // Next to a $ref, draft-07 ignores the description, so it has to stay wrapped
     const keepsWrapper = '$ref' in only && Object.keys(node).length > 1;
-    if (clashes.length === 0 && !keepsWrapper) {
+    if (clashes.length === 0 && !keepsWrapper && !pointedInto('allOf')) {
       delete node.allOf;
       for (const [key, value] of Object.entries(only)) {
         if (!(key in node)) node[key] = value;
@@ -100,6 +103,7 @@ function tidy(node: unknown): void {
       node.description = value.description;
     }
     if (
+      !pointedInto('anyOf') &&
       isPlainObject(value) &&
       typeof value.type === 'string' &&
       Object.keys(value).every((key) => key === 'type' || key === 'description') &&
@@ -118,6 +122,13 @@ function tidy(node: unknown): void {
   if (isPlainObject(names) && Object.keys(names).length === 1 && names.type === 'string') {
     delete node.propertyNames;
   }
+}
+
+function pointersIn(node: unknown): string[] {
+  if (Array.isArray(node)) return node.flatMap(pointersIn);
+  if (!isPlainObject(node)) return [];
+  const own = typeof node.$ref === 'string' ? [node.$ref] : [];
+  return [...own, ...Object.values(node).flatMap(pointersIn)];
 }
 
 const DEFINITIONS = '#/definitions/';
@@ -190,7 +201,7 @@ function convert(schema: z.core.$ZodType, reused: 'ref' | 'inline'): JsonSchema 
 export function toolInputJsonSchema(schema: z.core.$ZodType): JsonSchema {
   const folded = refsToFirstUse(convert(schema, 'ref'));
   dropZodOnlyChecks(folded);
-  tidy(folded);
+  tidy(folded, pointersIn(folded));
   return folded;
 }
 
@@ -225,7 +236,7 @@ export function inlineJsonSchema(schema: z.core.$ZodType): JsonSchema {
     []
   ) as JsonSchema;
   dropZodOnlyChecks(folded);
-  tidy(folded);
+  tidy(folded, pointersIn(folded));
   return folded;
 }
 
